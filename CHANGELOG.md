@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Publish separate type declarations for the ESM and CJS builds and reference them per condition in `exports` of
   `package.json`, so that TypeScript projects that import this package from ESM code with `moduleResolution` set to
   `node16` or `nodenext` receive correct types. Type declarations are no longer located in `dist/types`.
+- Recommend that adapters declare this package as peer dependency, so that a project installs only one copy and
+  incompatible versions fail at installation instead of at runtime
 
 ## [1.0.0-beta.1] - 2026-09-24
 

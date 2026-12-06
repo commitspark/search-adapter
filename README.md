@@ -135,6 +135,9 @@ The following conventions should be applied in adapter implementations:
 * **Ranking**: Hits should be returned ordered by descending relevance and limited to the requested number of hits.
 * **Filtering**: If a request specifies entry types, only hits of entries of these types should be returned.
 * **Snippets**: Snippets should be short excerpts of the value, not the full text of long values.
+* **Dependency**: Adapters should declare `@commitspark/search-adapter` as peer dependency, so that a project installs
+  only one copy, shared with the Commitspark GraphQL API, and incompatible versions fail at installation instead of at
+  runtime.
 * **Errors**: Adapters should throw known errors using the `SearchAdapterError` class with one of the predefined
   `ErrorCode` values so that callers are able to handle errors meaningfully.
 
